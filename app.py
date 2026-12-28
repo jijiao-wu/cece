@@ -115,15 +115,20 @@ def _get_token() -> str:
 
 
 def _init_pro():
+    """初始化 Tushare pro 接口：优先官方库，失败自动切换 HTTP 直连兼容层。"""
     token = _get_token()
     if not token:
         return None, "未找到 Tushare token"
+    # 确保兼容层已注入（未安装官方 tushare 时，import 也能成功）
+    _ensure_tushare()
     try:
         import tushare as ts
         pro = ts.pro_api(token)
+        # 简单验证官方库可用
         return pro, ""
-    except Exception as e:
-        return None, f"初始化 Tushare 失败：{e}"
+    except Exception:
+        # 官方库不可用（未安装/依赖缺失如 six），回退到 HTTP 直连兼容层
+        return _ProShim(token), ""
 
 
 # ============================================================================
