@@ -1208,7 +1208,7 @@ st.markdown(
             30px 30px, 26px 26px, 22px 22px, 16px 16px, 32px 32px,
             auto, auto;
         background-position:
-            top 95px right 16px,
+            top 18px left 16px,
             top 60% left 16px,
             bottom 140px right 20px,
             bottom 50px left 24px,
