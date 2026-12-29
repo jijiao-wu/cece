@@ -1319,17 +1319,9 @@ st.markdown(
     }
     .filter-label { font-size: 13px; font-weight: 600; color: #5a5238; margin: 0 0 6px 0 !important; }
 
-    /* 筛选卡片左右两栏的对称说明块（淡黄风格，与 info 框等高） */
-    .filter-hint {
-        background: #fffaf0;
-        border: 1px solid #f5e6c8;
-        border-left: 3px solid #f5d878;
-        border-radius: 8px;
-        padding: 10px 14px;
-        margin-top: 14px;
-        font-size: 0.86rem;
-        color: #8a6d1f;
-        line-height: 1.5;
+    /* 筛选卡片左栏（维度选择）整体下移，使其与右栏在方框中垂直居中 */
+    [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:first-child > div {
+        padding-top: 30px;
     }
     /* info 提示框统一成淡黄风格（去掉默认蓝色） */
     [data-testid="stAlert"] {
@@ -1543,10 +1535,6 @@ with tab_trend:
             st.markdown('<p class="filter-label">选择能力维度</p>', unsafe_allow_html=True)
             group_t = st.radio("选择能力维度", GROUPS, horizontal=True,
                                key="trend_group", label_visibility="collapsed")
-            st.markdown(
-                '<div class="filter-hint">切换维度，查看偿债、营运、盈利三类指标的趋势变化。</div>',
-                unsafe_allow_html=True,
-            )
         with c_right:
             st.markdown('<p class="filter-label">选择年份或年份区间</p>', unsafe_allow_html=True)
             year_mode = st.radio(
